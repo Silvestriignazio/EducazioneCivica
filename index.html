@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identità Digitale — Educazione Civica</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface2: #f2f0eb;
+    --accent: #1a4a8a;
+    --accent2: #c0392b;
+    --accent3: #2e7d32;
+    --text: #1c1c1c;
+    --muted: #555550;
+    --light: #888880;
+    --border: #d8d5ce;
+    --rule: #c8c4bb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 2px solid var(--text);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2.5rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.8rem;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 580px;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+  .hero-stat .num {
+    font-family: 'Lora', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 0.78rem;
+    color: var(--light);
+    margin-top: 0.3rem;
+    max-width: 130px;
+    line-height: 1.4;
+  }
+
+  /* LAYOUT */
+  .content-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.7rem;
+  }
+  h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 660px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .card {
+    background: var(--surface);
+    padding: 1.8rem;
+    transition: background 0.2s;
+  }
+  .card:hover { background: var(--surface2); }
+  .card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+  /* BADGE */
+  .badge-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .badge {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--surface2);
+  }
+  .badge.blue { border-color: #1a4a8a55; color: var(--accent); background: #1a4a8a0c; }
+  .badge.cyan { border-color: #2e7d3255; color: var(--accent3); background: #2e7d320c; }
+  .badge.red  { border-color: #c0392b55; color: var(--accent2); background: #c0392b0c; }
+
+  /* DIGCOMP */
+  .areas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+  .area-card {
+    border: 1px solid var(--border);
+    padding: 1.4rem;
+    background: var(--surface);
+    position: relative;
+  }
+  .area-num {
+    font-family: 'Lora', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    opacity: 0.05;
+    position: absolute;
+    top: -0.8rem; right: 0.8rem;
+    line-height: 1;
+    color: var(--text);
+  }
+  .area-card h3 {
+    font-family: 'Lora', serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--accent);
+  }
+  .area-card ul { padding-left: 1rem; }
+  .area-card ul li { color: var(--muted); font-size: 0.82rem; margin-bottom: 0.3rem; }
+
+  .note-box {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    padding: 1.2rem 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* LOA TABLE */
+  .loa-table { width: 100%; border-collapse: collapse; margin-top: 1.8rem; font-size: 0.9rem; }
+  .loa-table thead tr {
+    border-bottom: 2px solid var(--text);
+  }
+  .loa-table th {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    padding: 0.6rem 1rem 0.7rem;
+    text-align: left;
+  }
+  .loa-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--muted);
+  }
+  .loa-table td:first-child { color: var(--text); font-weight: 600; }
+  .loa-table tr:last-child td { border-bottom: none; }
+  .loa-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 2px;
+  }
+  .loa-1 { background: #fef3c7; color: #92400e; }
+  .loa-2 { background: #dbeafe; color: #1e40af; }
+  .loa-3 { background: #d1fae5; color: #065f46; }
+
+  /* ATTORI */
+  .attori-list { display: flex; flex-direction: column; gap: 0; margin-top: 1.5rem; border: 1px solid var(--border); }
+  .attore {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    transition: background 0.15s;
+  }
+  .attore:last-child { border-bottom: none; }
+  .attore:hover { background: var(--surface2); }
+  .attore-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .attore h4 {
+    font-family: 'Lora', serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+  .attore p { color: var(--muted); font-size: 0.84rem; line-height: 1.6; }
+
+  /* WALLET */
+  .wallet-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
+  .wallet-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+  }
+  .wallet-box h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .wallet-box.it h3 { color: var(--accent3); }
+  .wallet-box.eu h3 { color: var(--accent); }
+  .wallet-box ul { padding-left: 1.1rem; }
+  .wallet-box ul li { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+
+  /* VIDEO */
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.8rem; margin-top: 1.5rem; }
+  .video-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.15s;
+  }
+  .video-link:hover { background: var(--surface2); }
+  .play-btn {
+    width: 34px; height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: var(--accent);
+    background: var(--surface2);
+  }
+  .video-label { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 2px solid var(--text);
+    padding: 1.8rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--light);
+    font-size: 0.78rem;
+    max-width: 100%;
+  }
+  footer strong { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    .wallet-compare { grid-template-columns: 1fr; }
+    section, .hero { padding-left: 1.2rem; padding-right: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Identità Digitale</div>
+  <div class="nav-links">
+    <a href="#cosa-e">Cos'è</a>
+    <a href="#digcomp">DigComp</a>
+    <a href="#spid-cie">SPID & CIE</a>
+    <a href="#wallet">Wallet</a>
+    <a href="#video">Video</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Educazione Civica — UDA</div>
+  <h1>Identità<br><em>Digitale</em></h1>
+  <p class="hero-desc">Chi sei nel mondo digitale? Una guida sull'identità digitale: cos'è, come funziona e dove sta andando in Italia e in Europa.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">2</div>
+      <div class="label">Identità governative italiane (SPID, CIE)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">5</div>
+      <div class="label">Aree di competenza DigComp</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">3</div>
+      <div class="label">Livelli di sicurezza eIDAS (LoA)</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- COS'È -->
+<section id="cosa-e">
+  <div class="section-label">Definizione</div>
+  <h2>Cos'è l'identità digitale?</h2>
+  <p class="lead">Nel mondo fisico la nostra identità è legata a documenti verificabili di persona. Nel digitale, invece, servono sistemi più complessi per garantire che tu sia davvero chi dici di essere.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Definizione ufficiale</h3>
+      <p>Secondo l'Osservatorio Digital Identity del Politecnico di Milano, l'identità digitale è <em>un insieme di dati che consentono di identificare univocamente una persona, un'azienda o un oggetto</em>, gestiti digitalmente all'interno di un ecosistema di attori.</p>
+    </div>
+    <div class="card">
+      <h3>Tipi di dati</h3>
+      <p>Un'identità digitale raccoglie tre categorie: <strong>dati anagrafici e biometrici</strong> (chi sei), <strong>attributi</strong> (patenti, lauree, certificazioni) e <strong>dati transazionali</strong> (storico sanitario, finanziario, ecc.).</p>
+    </div>
+    <div class="card">
+      <h3>Più identità per persona</h3>
+      <p>Ognuno di noi può avere più identità digitali in ecosistemi diversi: le credenziali e-mail, l'home banking, SPID, CIE. Ognuna ha un diverso <em>livello di sicurezza</em> adatto ai servizi a cui dà accesso.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DIGCOMP -->
+<section id="digcomp">
+  <div class="section-label">Framework Europeo</div>
+  <h2>DigComp 2.1</h2>
+  <p class="lead">Il framework europeo per le competenze digitali dei cittadini. Suddivide 21 competenze specifiche in 5 aree, con 8 livelli di padronanza.</p>
+
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-num">1</div>
+      <h3>Informazione e data literacy</h3>
+      <ul>
+        <li>Navigare, ricercare e filtrare dati</li>
+        <li>Valutare informazioni digitali</li>
+        <li>Gestire dati e contenuti</li>
+      </ul>
+    </div>
+    <div class="area-card">
+      <div class="area-num">2</div>
+      <h3>Comunicazione e collaborazione</h3>
+      <ul>
+        <li>Interagire con tecnologie digitali</li>
+        <li>Condividere contenuti</li>
+        <li>Netiquette</li>
+        <li>Gestire l'identità digitale</li>
+      </ul>
+    </div>
+    <div class="area-card">
+      <div class="area-num">3</div>
+      <h3>Creazione di contenuti digitali</h3>
+      <ul>
+        <li>Sviluppare contenuti</li>
+        <li>Copyright e licenze</li>
+        <li>Programmazione</li>
+      </ul>
+    </div>
+    <div class="area-card">
+      <div class="area-num">4</div>
+      <h3>Sicurezza</h3>
+      <ul>
+        <li>Proteggere i dispositivi</li>
+        <li>Proteggere dati e privacy</li>
+        <li>Tutelare salute e benessere</li>
+        <li>Proteggere l'ambiente</li>
+      </ul>
+    </div>
+    <div class="area-card">
+      <div class="area-num">5</div>
+      <h3>Problem solving</h3>
+      <ul>
+        <li>Risolvere problemi tecnici</li>
+        <li>Usare creativamente il digitale</li>
+        <li>Identificare gap di competenza</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-box">
+    Il DigComp si inserisce nel contesto delle <strong>8 competenze chiave europee</strong> (aggiornate nel 2018), che sono il punto di riferimento per la normativa italiana su scuola e didattica — incluso l'insegnamento obbligatorio dell'Educazione Civica (L. 92/2019).
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SPID & CIE -->
+<section id="spid-cie">
+  <div class="section-label">Identità governative italiane</div>
+  <h2>SPID, CIE e i livelli di sicurezza</h2>
+  <p class="lead">In Italia le identità digitali riconosciute dallo Stato sono due. Si distinguono per il livello di sicurezza (LoA) definito dal regolamento europeo eIDAS.</p>
+
+  <div style="display:flex; gap:1.2rem; justify-content:center; margin-bottom:2.5rem; flex-wrap:wrap;">
+    <div class="card" style="max-width:320px; flex:1;">
+      <div class="card-icon">🪪</div>
+      <h3>SPID</h3>
+      <p>Sistema Pubblico di Identità Digitale. Le credenziali sono rilasciate da <em>Identity Provider</em> privati accreditati da AgID (es. Poste Italiane). Livello di sicurezza 2 (Substantial).</p>
+      <div class="badge-list">
+        <span class="badge blue">LoA 2</span>
+        <span class="badge">Accreditati AgID</span>
+        <span class="badge">PA e privati</span>
+      </div>
+    </div>
+    <div class="card" style="max-width:320px; flex:1;">
+      <div class="card-icon">💳</div>
+      <h3>CIE — Carta d'Identità Elettronica</h3>
+      <p>Identity provider: Ministero dell'Interno. Livello di sicurezza 3 (High). Dal 2022 disponibile anche in modalità LoA 2 (semplificata) per favorirne la diffusione.</p>
+      <div class="badge-list">
+        <span class="badge cyan">LoA 2 / 3</span>
+        <span class="badge">Ministero Interno</span>
+        <span class="badge">NFC</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Lora',serif; font-size:1.1rem; margin-bottom:0.5rem;">Livelli di sicurezza eIDAS</h3>
+  <p style="color:var(--muted); font-size:0.9rem;">Il regolamento europeo eIDAS individua tre livelli, assegnati in base alle modalità di identificazione e di autenticazione.</p>
+
+  <table class="loa-table">
+    <thead>
+      <tr>
+        <th>Livello</th>
+        <th>Nome</th>
+        <th>Descrizione</th>
+        <th>Esempi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="loa-label loa-1">LoA 1 — Low</span></td>
+        <td>Basso</td>
+        <td>Nessuna verifica d'identità forte.</td>
+        <td>Account e-mail, social network</td>
+      </tr>
+      <tr>
+        <td><span class="loa-label loa-2">LoA 2 — Substantial</span></td>
+        <td>Sostanziale</td>
+        <td>Autenticazione a due fattori.</td>
+        <td>SPID, CIE modalità semplificata</td>
+      </tr>
+      <tr>
+        <td><span class="loa-label loa-3">LoA 3 — High</span></td>
+        <td>Elevato</td>
+        <td>Verifica fisica e hardware crittografico.</td>
+        <td>CIE con lettura NFC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:2.5rem;">
+    <h3 style="font-family:'Lora',serif; font-size:1.1rem; margin-bottom:1rem;">Gli attori dell'ecosistema</h3>
+    <div class="attori-list">
+      <div class="attore">
+        <div>
+          <h4>Utente / Titolare</h4>
+          <p>Il proprietario dell'identità digitale che interagisce con i servizi. È l'attore centrale dell'ecosistema.</p>
+        </div>
+      </div>
+      <div class="attore">
+        <div>
+          <h4>Identity Provider (IdP)</h4>
+          <p>Gestiscono e rilasciano le identità digitali, verificando l'identità dell'utente. Per SPID devono essere accreditati da AgID; per CIE è il Ministero dell'Interno.</p>
+        </div>
+      </div>
+      <div class="attore">
+        <div>
+          <h4>Service Provider (SP)</h4>
+          <p>Qualsiasi soggetto che offra un servizio digitale accessibile tramite identità digitale. Devono accreditarsi presso AgID per accettare SPID/CIE.</p>
+        </div>
+      </div>
+      <div class="attore">
+        <div>
+          <h4>Aggregatori</h4>
+          <p>PA o privati che permettono a soggetti terzi ("aggregati") di abilitare l'accesso con SPID/CIE ai propri servizi, senza ottenere direttamente l'accreditamento AgID.</p>
+        </div>
+      </div>
+      <div class="attore">
+        <div>
+          <h4>Issuer e Verifier (modello Wallet)</h4>
+          <p>Gli <em>Issuer</em> emettono attestazioni digitali degli attributi (es. patente, certificati). I certificati <em>Qualified</em> emettono QEAAs; quelli non certificati emettono EAAs. I <em>Verifier</em> le verificano.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WALLET -->
+<section id="wallet">
+  <div class="section-label">Futuro dell'identità digitale</div>
+  <h2>IT Wallet e EUDI Wallet</h2>
+  <p class="lead">Il contesto è in forte evoluzione. L'UE punta a un portafoglio digitale unico europeo, mentre l'Italia ha già avviato un progetto nazionale.</p>
+
+  <div class="wallet-compare">
+    <div class="wallet-box it">
+      <h3>🇮🇹 IT Wallet</h3>
+      <ul>
+        <li>Iniziativa nazionale italiana</li>
+        <li>Anticipa l'EUDI Wallet a livello italiano</li>
+        <li>Integrato nell'app <strong>IO di PagoPA</strong></li>
+        <li>Permette di digitalizzare patente e certificazioni</li>
+        <li>Già in fase di rilascio graduale</li>
+      </ul>
+    </div>
+    <div class="wallet-box eu">
+      <h3>🇪🇺 EUDI Wallet</h3>
+      <ul>
+        <li>Iniziativa dell'Unione Europea (revisione eIDAS)</li>
+        <li>Coinvolge tutti gli Stati membri</li>
+        <li>Progetti pilota tramite consorzi (es. POTENTIAL)</li>
+        <li>Valido in tutta Europa</li>
+        <li>Soggetto a iter legislativi ancora in corso</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top:1.5rem;">
+    <strong>SPID e CIE verranno sostituiti?</strong> No, almeno non nell'immediato. Rimarranno attivi data la loro diffusione, ma potrebbero assumere nuovi ruoli integrandosi con i Wallet. La novità chiave dei Wallet è la struttura ad <em>attributi</em>: non solo "chi sei", ma anche le tue qualifiche, certificazioni e titoli professionali, spendibili in tutta Europa.
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="section-label">Approfondimenti</div>
+  <h2>Video consigliati</h2>
+  <p class="lead">Risorse video per approfondire i temi trattati in questa UDA.</p>
+
+  <div class="video-grid">
+    <a class="video-link" href="https://www.youtube.com/watch?v=EYwAY6y3OfM" target="_blank">
+      <div class="play-btn">▶</div>
+      <span class="video-label">Video 1 — Identità digitale</span>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=rM-mr5Fd1c0" target="_blank">
+      <div class="play-btn">▶</div>
+      <span class="video-label">Video 2 — Identità digitale</span>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=sSkt_d5kUk8" target="_blank">
+      <div class="play-btn">▶</div>
+      <span class="video-label">Video 3 — Identità digitale</span>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=TIdJGl0wKPM" target="_blank">
+      <div class="play-btn">▶</div>
+      <span class="video-label">Video 4 — Identità digitale</span>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=Qzxklx6yEd8" target="_blank">
+      <div class="play-btn">▶</div>
+      <span class="video-label">Video 5 — Identità digitale</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>UDA — Educazione Civica &middot; Identità Digitale &middot; Silvestri Ferrari</span>
+  <span>Fonti: DigComp 2.1, eIDAS, Osservatorio Digital Identity Politecnico di Milano</span>
+</footer>
+
+</body>
+</html>
